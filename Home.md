@@ -695,7 +695,7 @@ plt.show()
 
 ```
 
-![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/MNBC_CM.png)
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/MNB_CM.png)
 
 ### Save model and dataset
 
