@@ -207,4 +207,55 @@ sns.distplot(df['News_length']).set_title('News length distribution');
 
 ### Insert image
 
-### News
+### Dataset Description
+
+```
+df['News_length'].describe()
+
+count       526.000000
+mean       7209.826996
+std       12153.823592
+min           3.000000
+25%        1823.000000
+50%        4371.000000
+75%        7052.000000
+max      100847.000000
+Name: News_length, dtype: float64
+
+```
+
+### News density distribution
+
+```
+quantile_95 = df['News_length'].quantile(0.95)
+df_95 = df[df['News_length'] < quantile_95]
+plt.figure(figsize=(12.8,6))
+sns.distplot(df_95['News_length']).set_title('News length distribution');
+
+```
+
+### Insert Image
+
+### Box Plot
+
+```
+plt.figure(figsize=(12.8,6))
+sns.boxplot(data=df, x='Category', y='News_length', width=.5);
+
+```
+
+### Insert image
+
+```
+plt.figure(figsize=(12.8,6))
+sns.boxplot(data=df_95, x='Category', y='News_length');
+```
+
+### Insert image
+
+### Save pickle file
+
+```
+with open('AutonomousCars_dataset.pickle', 'wb') as output:
+    pickle.dump(df, output)
+```
