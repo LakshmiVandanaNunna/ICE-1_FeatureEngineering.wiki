@@ -454,3 +454,459 @@ with open('Pickles/tfidf.pickle', 'wb') as output:
 
 ```
 
+## Support Vector Machine
+
+### Import Libraries
+
+```
+import pickle
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn import svm
+from pprint import pprint
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.model_selection import ShuffleSplit
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+```
+### Load Data
+
+```
+# Dataframe
+path_df = "../03. Feature Engineering/Pickles/df.pickle"
+with open(path_df, 'rb') as data:
+    df = pickle.load(data)
+
+# features_train
+path_features_train = "../03. Feature Engineering/Pickles/features_train.pickle"
+with open(path_features_train, 'rb') as data:
+    features_train = pickle.load(data)
+
+# labels_train
+path_labels_train = "../03. Feature Engineering/Pickles/labels_train.pickle"
+with open(path_labels_train, 'rb') as data:
+    labels_train = pickle.load(data)
+
+# features_test
+path_features_test = "../03. Feature Engineering/Pickles/features_test.pickle"
+with open(path_features_test, 'rb') as data:
+    features_test = pickle.load(data)
+
+# labels_test
+path_labels_test = "../03. Feature Engineering/Pickles/labels_test.pickle"
+with open(path_labels_test, 'rb') as data:
+    labels_test = pickle.load(data)
+
+```
+
+### Cross-Validation for Hyperparameter tuning
+
+```
+svc_0 =svm.SVC(random_state=8)
+
+print('Parameters currently in use:\n')
+pprint(svc_0.get_params())
+
+```
+
+### Randomized Search Cross Validation
+
+```
+# C
+C = [.0001, .001, .01]
+
+# gamma
+gamma = [.0001, .001, .01, .1, 1, 10, 100]
+
+# degree
+degree = [1, 2, 3, 4, 5]
+
+# kernel
+kernel = ['linear', 'rbf', 'poly']
+
+# probability
+probability = [True]
+
+# Create the random grid
+random_grid = {'C': C,
+              'kernel': kernel,
+              'gamma': gamma,
+              'degree': degree,
+              'probability': probability
+             }
+
+print(random_grid)
+# First create the base model to tune
+svc = svm.SVC(random_state=8)
+
+# Definition of the random search
+random_search = RandomizedSearchCV(estimator=svc,
+                                   param_distributions=random_grid,
+                                   n_iter=50,
+                                   scoring='accuracy',
+                                   cv=3, 
+                                   verbose=1, 
+                                   random_state=8)
+
+# Fit the random search model
+random_search.fit(features_train, labels_train)
+
+```
+
+### Grid Search Cross Validation
+
+
+```
+# Create the parameter grid based on the results of random search 
+C = [.0001, .001, .01, .1]
+degree = [3, 4, 5]
+gamma = [1, 10, 100]
+probability = [True]
+
+param_grid = [
+  {'C': C, 'kernel':['linear'], 'probability':probability},
+  {'C': C, 'kernel':['poly'], 'degree':degree, 'probability':probability},
+  {'C': C, 'kernel':['rbf'], 'gamma':gamma, 'probability':probability}
+]
+
+# Create a base model
+svc = svm.SVC(random_state=8)
+
+# Manually create the splits in CV in order to be able to fix a random_state (GridSearchCV doesn't have that argument)
+cv_sets = ShuffleSplit(n_splits = 3, test_size = .33, random_state = 8)
+
+# Instantiate the grid search model
+grid_search = GridSearchCV(estimator=svc, 
+                           param_grid=param_grid,
+                           scoring='accuracy',
+                           cv=cv_sets,
+                           verbose=1)
+
+# Fit the grid search to the data
+grid_search.fit(features_train, labels_train)
+```
+### Model fit and performance
+```
+best_svc.fit(features_train, labels_train)
+svc_pred = best_svc.predict(features_test)
+
+```
+### Confusion Matrix
+```
+aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')
+conf_matrix = confusion_matrix(labels_test, svc_pred)
+plt.figure(figsize=(12.8,6))
+sns.heatmap(conf_matrix, 
+            annot=True,
+            xticklabels=aux_df['Category'].values, 
+            yticklabels=aux_df['Category'].values,
+            cmap="Blues")
+plt.ylabel('Predicted')
+plt.xlabel('Actual')
+plt.title('Confusion matrix')
+plt.show()
+```
+### Insert image
+
+### Save model and Dataset
+```
+with open('Models/best_svc.pickle', 'wb') as output:
+    pickle.dump(best_svc, output)
+    
+with open('Models/df_models_svc.pickle', 'wb') as output:
+    pickle.dump(df_models_svc, output)
+
+```
+
+## Multinomial Naïve Bayes
+
+### Import Libraries
+```
+import pickle
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from pprint import pprint
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.model_selection import ShuffleSplit
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+
+```
+
+### Load Data
+
+```
+# Dataframe
+path_df = "../03. Feature Engineering/Pickles/df.pickle"
+with open(path_df, 'rb') as data:
+    df = pickle.load(data)
+
+# features_train
+path_features_train = "../03. Feature Engineering/Pickles/features_train.pickle"
+with open(path_features_train, 'rb') as data:
+    features_train = pickle.load(data)
+
+# labels_train
+path_labels_train = "../03. Feature Engineering/Pickles/labels_train.pickle"
+with open(path_labels_train, 'rb') as data:
+    labels_train = pickle.load(data)
+
+# features_test
+path_features_test = "../03. Feature Engineering/Pickles/features_test.pickle"
+with open(path_features_test, 'rb') as data:
+    features_test = pickle.load(data)
+
+# labels_test
+path_labels_test = "../03. Feature Engineering/Pickles/labels_test.pickle"
+with open(path_labels_test, 'rb') as data:
+    labels_test = pickle.load(data)
+
+```
+
+### Model fit and performance
+
+```
+mnbc = MultinomialNB()
+
+mnbc.fit(features_train, labels_train)
+
+```
+
+### Confusion Matrix
+
+```
+aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')
+conf_matrix = confusion_matrix(labels_test, mnbc_pred)
+plt.figure(figsize=(12.8,6))
+sns.heatmap(conf_matrix, 
+            annot=True,
+            xticklabels=aux_df['Category'].values, 
+            yticklabels=aux_df['Category'].values,
+            cmap="Blues")
+plt.ylabel('Predicted')
+plt.xlabel('Actual')
+plt.title('Confusion matrix')
+plt.show()
+
+```
+
+### Insert image
+
+### Save model and dataset
+
+```
+with open('Models/best_mnbc.pickle', 'wb') as output:
+    pickle.dump(mnbc, output)
+    
+with open('Models/df_models_mnbc.pickle', 'wb') as output:
+    pickle.dump(df_models_mnbc, output)
+```
+
+## Multinomial Logistic Regression
+
+### Import Libraries
+
+```
+import pickle
+import numpy as np
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.linear_model import LogisticRegression
+from pprint import pprint
+from sklearn.model_selection import RandomizedSearchCV
+from sklearn.model_selection import GridSearchCV
+from sklearn.metrics import classification_report, confusion_matrix, accuracy_score
+from sklearn.model_selection import ShuffleSplit
+import matplotlib.pyplot as plt
+import seaborn as sns
+import pandas as pd
+```
+
+### Load Data
+
+```
+# Dataframe
+path_df = "../03. Feature Engineering/Pickles/df.pickle"
+with open(path_df, 'rb') as data:
+    df = pickle.load(data)
+
+# features_train
+path_features_train = "../03. Feature Engineering/Pickles/features_train.pickle"
+with open(path_features_train, 'rb') as data:
+    features_train = pickle.load(data)
+
+# labels_train
+path_labels_train = "../03. Feature Engineering/Pickles/labels_train.pickle"
+with open(path_labels_train, 'rb') as data:
+    labels_train = pickle.load(data)
+
+# features_test
+path_features_test = "../03. Feature Engineering/Pickles/features_test.pickle"
+with open(path_features_test, 'rb') as data:
+    features_test = pickle.load(data)
+
+# labels_test
+path_labels_test = "../03. Feature Engineering/Pickles/labels_test.pickle"
+with open(path_labels_test, 'rb') as data:
+    labels_test = pickle.load(data)
+
+```
+
+### Cross-Validation for Hyperparameter tuning
+
+```
+lr_0 = LogisticRegression(random_state = 8)
+
+print('Parameters currently in use:\n')
+pprint(lr_0.get_params())
+```
+
+### Randomized Search Cross Validation
+
+```
+# C
+C = [float(x) for x in np.linspace(start = 0.1, stop = 1, num = 10)]
+
+# multi_class
+multi_class = ['multinomial']
+
+# solver
+solver = ['newton-cg', 'sag', 'saga', 'lbfgs']
+ 
+# class_weight
+class_weight = ['balanced', None]
+
+# penalty
+penalty = ['l2']
+
+# Create the random grid
+random_grid = {'C': C,
+               'multi_class': multi_class,
+               'solver': solver,
+               'class_weight': class_weight,
+               'penalty': penalty}
+
+pprint(random_grid)
+
+# First create the base model to tune
+lrc = LogisticRegression(random_state=8)
+
+# Definition of the random search
+random_search = RandomizedSearchCV(estimator=lrc,
+                                   param_distributions=random_grid,
+                                   n_iter=50,
+                                   scoring='accuracy',
+                                   cv=3, 
+                                   verbose=1, 
+                                   random_state=8)
+
+# Fit the random search model
+random_search.fit(features_train, labels_train)
+```
+
+### Grid Search Cross Validation
+
+```
+# Create the parameter grid based on the results of random search 
+C = [float(x) for x in np.linspace(start = 0.6, stop = 1, num = 10)]
+multi_class = ['multinomial']
+solver = ['sag']
+class_weight = ['balanced']
+penalty = ['l2']
+
+param_grid = {'C': C,
+               'multi_class': multi_class,
+               'solver': solver,
+               'class_weight': class_weight,
+               'penalty': penalty}
+
+# Create a base model
+lrc = LogisticRegression(random_state=8)
+
+# Manually create the splits in CV in order to be able to fix a random_state (GridSearchCV doesn't have that argument)
+cv_sets = ShuffleSplit(n_splits = 3, test_size = .33, random_state = 8)
+
+# Instantiate the grid search model
+grid_search = GridSearchCV(estimator=lrc, 
+                           param_grid=param_grid,
+                           scoring='accuracy',
+                           cv=cv_sets,
+                           verbose=1)
+
+# Fit the grid search to the data
+grid_search.fit(features_train, labels_train)
+```
+
+### Model fit and performance
+
+```
+best_lrc.fit(features_train, labels_train)
+```
+
+### Confusion Matrix
+
+```
+aux_df = df[['Category', 'Category_Code']].drop_duplicates().sort_values('Category_Code')
+conf_matrix = confusion_matrix(labels_test, lrc_pred)
+plt.figure(figsize=(12.8,6))
+sns.heatmap(conf_matrix, 
+            annot=True,
+            xticklabels=aux_df['Category'].values, 
+            yticklabels=aux_df['Category'].values,
+            cmap="Blues")
+plt.ylabel('Predicted')
+plt.xlabel('Actual')
+plt.title('Confusion matrix')
+plt.show()
+```
+### Insert image
+
+### Save model and dataset
+
+```
+with open('Models/best_lrc.pickle', 'wb') as output:
+    pickle.dump(best_lrc, output)
+    
+with open('Models/df_models_lrc.pickle', 'wb') as output:
+    pickle.dump(df_models_lrc, output)
+```
+
+## Best Model Selection
+
+```
+import pickle
+import pandas as pd
+path_pickles = "Models/"
+
+list_pickles = [
+    "df_models_lrc.pickle",
+    "df_models_mnbc.pickle",
+    "df_models_svc.pickle"
+]
+
+df_summary = pd.DataFrame()
+
+for pickle_ in list_pickles:
+    
+    path = path_pickles + pickle_
+    
+    with open(path, 'rb') as data:
+        df = pickle.load(data)
+
+    df_summary = df_summary.append(df)
+
+df_summary = df_summary.reset_index().drop('index', axis=1)
+```
+Model	Training Set Accuracy	Test Set Accuracy
+0	Logistic Regression	1.000000	1.000000
+2	SVM	0.991051	0.987342
+1	Multinomial Naïve Bayes	0.973154	0.974684
+
+### The Logistic Regression seem to be overfit, so we'll discard it. From the remaining models, we will choose the Support Vector Machine since it has the highest Test Set Accuracy.
+
