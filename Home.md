@@ -18,9 +18,10 @@
 
 ## Functions to retrieve articles via google API , download and save each article to an individual file
 
-```def google(query):
-    gresults = search(query,1000)
-    return gresults
+```
+   def google(query):
+     gresults = search(query,1000)
+     return gresults
 
    def download_Articles(count,query,results):
      for result in results:
