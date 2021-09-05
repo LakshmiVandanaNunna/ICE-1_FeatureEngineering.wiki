@@ -22,8 +22,8 @@
     gresults = search(query,1000)
     return gresults
 
-def download_Articles(count,query,results):
-    for result in results:
+   def download_Articles(count,query,results):
+     for result in results:
         try:
             count+=1
             article = Article(result)
