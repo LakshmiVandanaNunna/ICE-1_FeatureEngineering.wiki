@@ -903,10 +903,10 @@ for pickle_ in list_pickles:
 
 df_summary = df_summary.reset_index().drop('index', axis=1)
 ```
-Model	Training Set Accuracy	Test Set Accuracy
-0	Logistic Regression	1.000000	1.000000
-2	SVM	0.991051	0.987342
-1	Multinomial Naïve Bayes	0.973154	0.974684
+#### Model	           Training Set Accuracy	Test Set Accuracy
+####Logistic Regression	        1.000000	           1.000000
+####SVM	                        0.991051	           0.987342
+####Multinomial Naïve Bayes	0.973154	           0.974684
 
 ### The Logistic Regression seem to be overfit, so we'll discard it. From the remaining models, we will choose the Support Vector Machine since it has the highest Test Set Accuracy.
 
