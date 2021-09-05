@@ -235,7 +235,7 @@ sns.distplot(df_95['News_length']).set_title('News length distribution');
 
 ```
 
-![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/NewsDensity.png)
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/News%20Density.png)
 ### Box Plot
 
 ```
