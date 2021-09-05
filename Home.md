@@ -206,8 +206,7 @@ plt.figure(figsize=(12.8,6))
 sns.distplot(df['News_length']).set_title('News length distribution');
 
 ```
-
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/NewsLength.png)
 
 ### Dataset Description
 
