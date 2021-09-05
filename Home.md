@@ -1,6 +1,8 @@
 # ICE-1 Feature Engineering
 
-## Import Libraries
+## Data Retrieval
+
+### Import Libraries
 
  ```
   from search_engine_parser import GoogleSearch
@@ -16,7 +18,7 @@
 
 ```
 
-## Functions to retrieve articles via google API , download and save each article to an individual file
+### Functions to retrieve articles via google API , download and save each article to an individual file
 
 ```
    def google(query):
@@ -38,7 +40,7 @@
             continue
 ```
 
-## Call above functions to retrieve articles based on keywords
+### Call above functions to retrieve articles based on keywords
 
 ```
 results=google('Autonomous Cars')
