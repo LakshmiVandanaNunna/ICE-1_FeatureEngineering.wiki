@@ -37,3 +37,13 @@
         except:
             continue
 ```
+
+## Call above functions to retrieve articles based on keywords
+
+```
+results=google('Autonomous Cars')
+download_Articles(x,"Autonomous Cars/",results)
+results=google('Chocolate')
+download_Articles(x,"Others/",results)
+
+```
