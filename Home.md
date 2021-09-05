@@ -235,8 +235,7 @@ sns.distplot(df_95['News_length']).set_title('News length distribution');
 
 ```
 
-### Insert Image
-
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/News Density.png)
 ### Box Plot
 
 ```
@@ -245,14 +244,14 @@ sns.boxplot(data=df, x='Category', y='News_length', width=.5);
 
 ```
 
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/BoxPlot1.png)
 
 ```
 plt.figure(figsize=(12.8,6))
 sns.boxplot(data=df_95, x='Category', y='News_length');
 ```
 
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/BoxPlot2.png)
 
 ### Save pickle file
 
@@ -608,7 +607,7 @@ plt.xlabel('Actual')
 plt.title('Confusion matrix')
 plt.show()
 ```
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/SVM_CM.png)
 
 ### Save model and Dataset
 ```
@@ -696,7 +695,7 @@ plt.show()
 
 ```
 
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/MNBC_CM.png)
 
 ### Save model and dataset
 
@@ -864,7 +863,7 @@ plt.xlabel('Actual')
 plt.title('Confusion matrix')
 plt.show()
 ```
-### Insert image
+![](https://github.com/LakshmiVandanaNunna/ICE-1_FeatureEngineering/blob/main/MNLogistic_CM.png)
 
 ### Save model and dataset
 
